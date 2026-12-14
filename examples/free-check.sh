@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One free Ghost Reports check (uses one of your 10 free checks). No key or sign-up.
+# One free Ghost Reports check (uses one of your 5 free checks). No key or sign-up.
 set -euo pipefail
 BASE="${GHOST_REPORTS_BASE:-https://ghostreports.com}"
 

@@ -1,4 +1,4 @@
-// One free Ghost Reports check (uses one of your 10 free checks). Node.js 18+, no dependencies.
+// One free Ghost Reports check (uses one of your 5 free checks). Node.js 18+, no dependencies.
 const base = process.env.GHOST_REPORTS_BASE || "https://ghostreports.com";
 
 const res = await fetch(`${base}/v1/package?ecosystem=pypi&name=requests`);

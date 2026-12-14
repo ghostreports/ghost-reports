@@ -7,7 +7,7 @@ Ghost Reports is a paid API and a remote MCP server that checks claims an agent 
 - Website: https://ghostreports.com
 - Remote MCP server (Streamable HTTP, stateless): `https://ghostreports.com/mcp`
 - MCP Registry name: `com.ghostreports/ghost-reports`
-- **Your first 10 checks are free.** No wallet, card, API key or sign-up.
+- **Your first 5 checks are free.** No wallet, card, API key or sign-up.
 
 ## What it checks
 
@@ -24,15 +24,15 @@ Ghost Reports is a paid API and a remote MCP server that checks claims an agent 
 
 Results about law or sanctions are not legal advice.
 
-## Free trial: 10 free checks
+## Free trial: 5 free checks
 
-Every caller gets **10 free checks in total** (lifetime, not per day), on any paid check, over REST or MCP. Send no API key and no payment header, and just call.
+Every caller gets **5 free checks in total** (lifetime, not per day), on any paid check, over REST or MCP. Send no API key and no payment header, and just call.
 
-- Free responses carry the headers `X-Free-Checks-Remaining` and `X-Free-Checks-Total` (10), and a `free_trial` field in the JSON. Over MCP, the same counts are in the result `_meta` as `free_trial/remaining` and `free_trial/total`.
+- Free responses carry the headers `X-Free-Checks-Remaining` and `X-Free-Checks-Total` (5), and a `free_trial` field in the JSON. Over MCP, the same counts are in the result `_meta` as `free_trial/remaining` and `free_trial/total`.
 - Only successful checks use one. Failed or invalid calls cost nothing.
 - The count is kept per caller, using a salted hash of the network address.
 - A call that carries an API key or an x402 payment never uses a free check.
-- When the 10 are used, or the site-wide free quota for the day is used up, calls get the normal HTTP 402 with payment requirements.
+- When the 5 are used, or the site-wide free quota for the day is used up, calls get the normal HTTP 402 with payment requirements.
 - Receipts work the same for free checks.
 
 ```bash
@@ -136,7 +136,7 @@ MCP tools: `check_package`, `check_vulns`, `check_paper`, `check_company`, `chec
 
 | Item | Price |
 | --- | --- |
-| First 10 checks per caller | free |
+| First 5 checks per caller | free |
 | Package check | $0.005 |
 | Vulnerability check | $0.005 |
 | Wallet sanctions check | $0.005 |

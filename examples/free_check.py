@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One free Ghost Reports check (uses one of your 10 free checks). Python 3, standard library only."""
+"""One free Ghost Reports check (uses one of your 5 free checks). Python 3, standard library only."""
 import json
 import os
 import urllib.request

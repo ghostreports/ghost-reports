@@ -1,5 +1,5 @@
 # Ghost Reports
-
+Fact-Check API for AI Agents by Ghost Reports: verified facts for AI agents, with a receipt on every answer.
 Verified facts for AI agents, with a receipt on every answer.
 
 Ghost Reports is a paid API and a remote MCP server that checks claims an agent is about to rely on against official sources. Every answer comes with a **receipt**: the source URLs, a UTC timestamp, the SHA-256 hash of each raw source response, the SHA-256 hash of the whole answer, and a receipt ID anyone can re-fetch the receipt by, for free.

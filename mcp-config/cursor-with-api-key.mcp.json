@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ghost-reports": {
+      "url": "https://ghostreports.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:GHOST_REPORTS_API_KEY}"
+      }
+    }
+  }
+}

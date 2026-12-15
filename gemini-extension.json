@@ -1,0 +1,10 @@
+{
+  "name": "ghost-reports",
+  "version": "1.0.0",
+  "description": "Fact-check API for AI agents: verify packages, vulnerabilities, citations, papers, companies, statutes and OFAC wallets, with a receipt on every answer.",
+  "mcpServers": {
+    "ghost-reports": {
+      "httpUrl": "https://ghostreports.com/mcp"
+    }
+  }
+}

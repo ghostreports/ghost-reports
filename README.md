@@ -1,7 +1,7 @@
 # Ghost Reports
-Fact-Check API for AI Agents by Ghost Reports: verified facts for AI agents, with a receipt on every answer.
+Fact-Check API for AI Agents by Ghost Reports: source checks for AI agents, with a receipt on every successful check.
 
-Ghost Reports is a paid API and a remote MCP server that checks claims an agent is about to rely on against official sources. Every answer comes with a **receipt**: the source URLs, a UTC timestamp, the SHA-256 hash of each raw source response, the SHA-256 hash of the whole answer, and a receipt ID anyone can re-fetch the receipt by, for free.
+Ghost Reports is a paid API and a remote MCP server that checks claims an agent is about to rely on against public sources, and records and proves what each source returned (not that the source itself is right). Sources are public APIs and bulk files; Crossref, OpenAlex and CourtListener are third-party indexes, not official government sources. Every successful check comes with a **receipt** (errors do not): the source URLs, a UTC timestamp, the SHA-256 hash of each raw source response, the SHA-256 hash of the whole answer, and a receipt ID anyone can re-fetch the receipt by, for free.
 
 - Website: https://ghostreports.com
 - Remote MCP server (Streamable HTTP, stateless): `https://ghostreports.com/mcp`
@@ -14,7 +14,7 @@ Ghost Reports is a paid API and a remote MCP server that checks claims an agent 
 | --- | --- | --- | --- | --- |
 | Package | `GET /v1/package` | `check_package` | Does an npm or PyPI package exist; versions, dates, downloads, typosquat and risk flags | $0.005 |
 | Vulnerabilities | `GET /v1/vulns` | `check_vulns` | Known advisories for a package version (OSV.dev): IDs, CVE aliases, severity, fixed versions, safe/unsafe verdict | $0.005 |
-| Paper / DOI | `GET /v1/paper` | `check_paper` | Does a DOI or free-text reference match a real record (Crossref, OpenAlex); canonical metadata, retraction status, match score, `likely_fabricated` flag | $0.01 |
+| Paper / DOI | `GET /v1/paper` | `check_paper` | Does a DOI or free-text reference match a real record (Crossref, OpenAlex); canonical metadata, retraction status, title-match score, `likely_fabricated` flag | $0.01 |
 | Company | `GET /v1/company` | `check_company` | Does a legal entity exist by name, ticker, CIK or LEI (SEC EDGAR, GLEIF); identifiers, status, jurisdiction, latest SEC filing | $0.01 |
 | Federal law | `GET /v1/statute` | `check_statute` | Does a U.S. Code or CFR citation resolve to official text (GovInfo, eCFR); heading, excerpt, source URL, current-as-of date | $0.01 |
 | Case citation | `GET /v1/citation` | `check_citation` | Does a US case-law citation resolve to a real case (CourtListener) | $0.02 |
@@ -261,7 +261,7 @@ const h = createHash("sha256").update(canonical({ kind, query, checked_at, sourc
 console.log(h === d.receipt.answer_sha256 ? "VALID" : "MISMATCH", h);
 ```
 
-A matching hash shows the receipt and answer have not changed since they were issued. It does not certify that the underlying sources were correct.
+A matching hash shows the receipt and answer have not changed since they were issued. It does not certify that the underlying sources were correct. Receipts carry SHA-256 hashes that anyone can recompute against the re-fetched receipt; they are not digitally signed or tamper-proof.
 
 ## Warning: receipts are public
 
